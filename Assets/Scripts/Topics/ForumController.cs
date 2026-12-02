@@ -21,7 +21,7 @@ namespace EternalReturn.Topics
         public float Cooldown => _cooldown;
 
         private readonly InputManager _inputManager;
-        private readonly TopicSettings _config;
+        private readonly ForumGameConfig _config;
         private readonly MessageGenerator _messageGenerator;
         private readonly TopicSlot[] _slots;
         private readonly DayCycleController _dayCycleController;
@@ -31,14 +31,14 @@ namespace EternalReturn.Topics
         private float _cooldown;
 
         public ForumController(
-            TopicSettings settings,
+            ForumGameConfig config,
             InputManager inputManager,
             DayCycleController dayCycleController)
         {
             _inputManager = inputManager;
-            _config = settings;
-            _messageGenerator = new MessageGenerator(settings);
-            _slots = new TopicSlot[settings.SlotsAmount];
+            _config = config;
+            _messageGenerator = new MessageGenerator(config);
+            _slots = new TopicSlot[config.SlotsAmount];
             _dayCycleController = dayCycleController;
         }
         

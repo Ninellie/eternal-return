@@ -20,7 +20,7 @@ namespace EternalReturn.Learning
         public LearningProcess Process { get; private set; }
 
         private readonly NodeGenerator _nodeGenerator;
-        private readonly LearningProcessSettings _config;
+        private readonly LearningGameConfig _config;
         private readonly SkillsController _skillsController;
         private readonly DayCycleController _dayCycleController;
         
@@ -28,7 +28,7 @@ namespace EternalReturn.Learning
         private int _pauseCount;
 
         public LearningController(
-            LearningProcessSettings settings,
+            LearningGameConfig settings,
             SkillsController skillsController,
             DayCycleController dayCycleController)
         {

@@ -2,15 +2,22 @@
 
 namespace EternalReturn.Topics
 {
-    [CreateAssetMenu(menuName = "Eternal Return/Topic Settings")]
-    public class TopicSettings : ScriptableObject
+    [CreateAssetMenu(menuName = "Eternal Return/forum-game-config")]
+    public class ForumGameConfig : ScriptableObject
     {
+        [SerializeField]
+        public int LostMessageStressGain = 5;
+        
+        [SerializeField]
+        public int ForumMotivationGain = 1;
+        
         [Header("Slots")]
         public int SlotsAmount;
 
         [Header("Topic")]
         [Tooltip("Длительность темы (min, max).")]
         public Vector2 TopicDuration = new(100f, 200f);
+        
         public float Cooldown = 20;
         
         [Tooltip("Среднее количество сообщений в секунду. Количество сообщений в теме = длительность * это значение.")]

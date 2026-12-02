@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6a3e9c1d8f2b4570b4d7e1a5c0f83b92, type: 3}
-  m_Name: Learning Process Settings
+  m_Name: learning-game-config
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.Learning.LearningProcessSettings
   presets:
   - {fileID: 11400000, guid: f1a7d4c2b9e84605a3c8e0b6d5f92c13, type: 2}

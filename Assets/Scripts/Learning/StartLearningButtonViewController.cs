@@ -15,19 +15,19 @@ namespace EternalReturn.Learning
         private readonly SkillsController _skillsController;
         private readonly Button _startLearningButton;
         private readonly Resource _motivation;
-        private readonly MotivationConfig _config;
+        private readonly LearningGameConfig _learningGameConfig;
 
         public StartLearningButtonViewController(
             LearningController learningController,
             SkillsController skillsController,
             [Key("start-learning")] Button startLearningButton,
             ResourceProvider resourceProvider, 
-            MotivationConfig config)
+            LearningGameConfig learningGameConfig)
         {
             _learningController = learningController;
             _skillsController = skillsController;
             _startLearningButton = startLearningButton;
-            _config = config;
+            _learningGameConfig = learningGameConfig;
             _motivation = resourceProvider.Motivation;
         }
 
@@ -53,7 +53,7 @@ namespace EternalReturn.Learning
             }
             
             var isInteractable = _skillsController.HasEmptySocket &&
-            _motivation.Amount >= _config.StartLearningMotivationCost;
+            _motivation.Amount >= _learningGameConfig.StartLearningMotivationCost;
             
             _startLearningButton.interactable = isInteractable;
         }

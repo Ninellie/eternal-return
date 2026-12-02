@@ -7,16 +7,16 @@ namespace EternalReturn.Topics
 {
     public class MessageGenerator
     {
-        private readonly TopicSettings _settings;
+        private readonly ForumGameConfig _config;
 
-        public MessageGenerator(TopicSettings settings)
+        public MessageGenerator(ForumGameConfig config)
         {
-            _settings = settings;
+            _config = config;
         }
 
         public float RollDuration()
         {
-            return Roll(_settings.TopicDuration);
+            return Roll(_config.TopicDuration);
         }
 
         public Queue<TopicMessage> Generate(float duration)
@@ -26,7 +26,7 @@ namespace EternalReturn.Topics
 
             foreach (var interval in intervals)
             {
-                messages.Enqueue(new TopicMessage(CreateMessageKeys(), interval, _settings.MessageAnswerTime));
+                messages.Enqueue(new TopicMessage(CreateMessageKeys(), interval, _config.MessageAnswerTime));
             }
 
             return messages;
@@ -34,7 +34,7 @@ namespace EternalReturn.Topics
 
         private KeyCode[] CreateMessageKeys()
         {
-            var allowedKeys = _settings.AllowedKeys;
+            var allowedKeys = _config.AllowedKeys;
 
             var amount = RollSymbolsAmount();
             var keys = new KeyCode[amount];
@@ -51,7 +51,7 @@ namespace EternalReturn.Topics
 
         private int RollSymbolsAmount()
         {
-            var range = _settings.SymbolsAmount;
+            var range = _config.SymbolsAmount;
             var min = Mathf.RoundToInt(range.x);
             var max = Mathf.RoundToInt(range.y);
             var amount = Mathf.FloorToInt(Roll(new Vector2(min, max + 1)));
@@ -61,7 +61,7 @@ namespace EternalReturn.Topics
         private float[] GenerateIntervals(float duration)
         {
             var preset = RollPreset();
-            var amount = Mathf.Max(1, Mathf.RoundToInt(duration * _settings.AverageMessagesPerSecond));
+            var amount = Mathf.Max(1, Mathf.RoundToInt(duration * _config.AverageMessagesPerSecond));
 
             var builder = new IntervalSequenceBuilder(duration, amount)
                 .WithPeak(Roll(preset.PeakPosition), Roll(preset.Sharpness))
@@ -82,7 +82,7 @@ namespace EternalReturn.Topics
 
         private IntervalsPreset RollPreset()
         {
-            var presets = _settings.Presets;
+            var presets = _config.Presets;
             if (presets == null || presets.Length == 0)
             {
                 throw new InvalidOperationException("TopicSettings has no intervals presets.");

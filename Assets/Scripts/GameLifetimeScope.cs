@@ -28,7 +28,7 @@ namespace EternalReturn
         [SerializeField] private Button startDayButton;
         
         [SerializeField] private Button createTopicButton;
-        [SerializeField] private TopicSettings topicSettings;
+        [SerializeField] private ForumGameConfig forumGameConfig;
         
         [SerializeField] private RectTransform topicSlotsRoot;
         [SerializeField] private TopicView topicViewPrefab;
@@ -36,7 +36,7 @@ namespace EternalReturn
         [SerializeField] private Button startLearningButton;
         [SerializeField] private LearningGraphic learningGraphic;
         [SerializeField] private RectTransform learningDurationBar;
-        [SerializeField] private LearningProcessSettings learningProcessSettings;
+        [SerializeField] private LearningGameConfig learningGameConfig;
         
         [SerializeField] private Transform skillsPanel;
         [SerializeField] private Transform draggingSkillContainer;
@@ -52,9 +52,6 @@ namespace EternalReturn
         [SerializeField] private StressGameConfig stressGameConfig;
         [SerializeField] private RectTransform stressGamePanel;
         [SerializeField] private StressGameGraphic stressGameGraphic;
-        
-        [Header("Motivation")] 
-        [SerializeField] private MotivationConfig motivationConfig;
         
         [Header("Resources")] 
         [SerializeField] private ResourceConfigs resourceConfigs;
@@ -76,7 +73,7 @@ namespace EternalReturn
             builder.RegisterEntryPoint<EndDayButtonViewController>().AsSelf();
             builder.RegisterEntryPoint<StartDayButtonViewController>();
             
-            builder.RegisterInstance(topicSettings);
+            builder.RegisterInstance(forumGameConfig);
             builder.RegisterInstance(createTopicButton).Keyed("create-topic");
             builder.RegisterEntryPoint<ForumController>().AsSelf();
             
@@ -90,7 +87,7 @@ namespace EternalReturn
             builder.RegisterEntryPoint<LearningViewController>();
             builder.RegisterInstance(learningGraphic);
             builder.RegisterInstance(learningDurationBar).Keyed("learning-duration");
-            builder.RegisterInstance(learningProcessSettings);
+            builder.RegisterInstance(learningGameConfig);
             builder.RegisterInstance(skillChoicePanel);
             
             // learning start
@@ -128,8 +125,7 @@ namespace EternalReturn
             builder.RegisterInstance(stressGameGraphic);
             
             // motivation
-            builder.RegisterEntryPoint<MotivationController>();
-            builder.RegisterInstance(motivationConfig);
+            builder.RegisterEntryPoint<MotivationMutationController>();
             
             // resources
             var resourceProvider = new ResourceProvider(resourceConfigs);

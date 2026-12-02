@@ -21,7 +21,7 @@ namespace EternalReturn.Learning
         private ResourceProvider _resourceProvider;
         
         [Inject]
-        private MotivationConfig _motivationConfig;
+        private LearningGameConfig _learningGameConfig;
         
         
         private void Start()
@@ -37,8 +37,8 @@ namespace EternalReturn.Learning
 
         private void UpdateTarget(int amount)
         {
-            var current = Mathf.Clamp(amount, 0, _motivationConfig.StartLearningMotivationCost);
-            _target = (float) current / _motivationConfig.StartLearningMotivationCost;
+            var current = Mathf.Clamp(amount, 0, _learningGameConfig.StartLearningMotivationCost);
+            _target = (float) current / _learningGameConfig.StartLearningMotivationCost;
             _target = Mathf.Clamp01(_target);
             _isUpdating = true;
         }
