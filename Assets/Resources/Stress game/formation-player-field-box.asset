@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17b54efab24a14846a6b64bd78bff4e9, type: 3}
-  m_Name: game-field-box-formation
+  m_Name: formation-player-field-box
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.Stress.Mini_Game.BoxFormation
   Transform:
     Position: {x: 0, y: 0}
     Rotation: 0
     Scale: {x: 1, y: 1}
-  Size: {x: 500, y: 500}
+  Size: {x: 250, y: 250}

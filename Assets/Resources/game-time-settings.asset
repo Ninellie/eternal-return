@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3a91e7b4d2f4a86b5e0c8d1f7a24639, type: 3}
-  m_Name: GameTimeSettings
+  m_Name: game-time-settings
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.GameTime.GameTimeSettings
   NormalWakeTime:
     Hours: 9

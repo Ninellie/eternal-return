@@ -10,6 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4d3f292d3a734d609c99d28d7e8e21e9, type: 3}
-  m_Name: Background
+  m_Name: background
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.ViewStyles.ColorStyle
   Color: {r: 0.084905684, g: 0.084905684, b: 0.084905684, a: 1}
