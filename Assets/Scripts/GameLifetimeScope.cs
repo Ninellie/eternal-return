@@ -48,7 +48,6 @@ namespace EternalReturn
         
         [Header("Stress")] 
         [SerializeField] private RectTransform stressBar;
-        [SerializeField] private StressConfig stressConfig;
         [SerializeField] private StressGameConfig stressGameConfig;
         [SerializeField] private RectTransform stressGamePanel;
         [SerializeField] private StressGameGraphic stressGameGraphic;
@@ -112,7 +111,6 @@ namespace EternalReturn
             builder.RegisterEntryPoint<BurnoutGainController>();
             builder.RegisterEntryPoint<StressBarViewController>();
             builder.RegisterInstance(stressBar).Keyed("stress-bar");
-            builder.RegisterInstance(stressConfig);
             builder.RegisterInstance(stressGameConfig);
             
             builder.RegisterEntryPoint<CollisionSystem>().AsSelf();
