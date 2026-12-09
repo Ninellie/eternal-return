@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d057bb06cd6416c85f3f33b08c97e47, type: 3}
   m_Name: forum-game-config
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.Topics.TopicSettings
+  LostMessageStressGain: 5
   ForumMotivationGain: 1
   SlotsAmount: 5
   TopicDuration: {x: 100, y: 200}
