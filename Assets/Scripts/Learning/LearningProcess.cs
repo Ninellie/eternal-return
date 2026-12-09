@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -15,13 +16,15 @@ namespace EternalReturn.Learning
         
         private float _timeToNextNode;
 
-        public LearningProcess(float baseDuration, float nodeRadius, Queue<LearningNode> featureNodes, LearningController controller)
+        public LearningProcess(float baseDuration, float nodeRadius, Queue<LearningNode> featureNodes,
+            LearningController controller)
         {
             BaseDuration = baseDuration;
             Duration = baseDuration;
             NodeRadius = nodeRadius;
             _featureNodes = featureNodes;
             _controller = controller;
+            
             CurrentNodes = new List<LearningNode>();
             _timeToNextNode = featureNodes.Peek().Interval;
         }

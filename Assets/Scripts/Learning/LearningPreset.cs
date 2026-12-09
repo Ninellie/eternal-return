@@ -7,18 +7,26 @@ namespace EternalReturn.Learning
     {
         [Min(0.1f)]
         [Tooltip("Длительность всего процесса обучения в секундах.")]
-        public float ProcessDuration = 30f;
-
+        [SerializeField] private float processDuration = 90f;
+        
         [Min(1)]
         [Tooltip("Количество узлов, которые появятся за время процесса.")]
-        public int NodesAmount = 100;
-
+        [SerializeField] private int nodesAmount = 100;
+ 
         [Min(0.1f)]
         [Tooltip("Время жизни одного узла в секундах.")]
-        public float NodeDuration = 3f;
+        [SerializeField] private float nodeDuration = 3f;
 
         [Min(1f)]
         [Tooltip("Радиус узла в пикселях.")]
-        public float NodeRadius = 40f;
+        [SerializeField] private float nodeRadius = 40f;
+
+        public float ProcessDuration => processDuration;
+
+        public int NodesAmount => nodesAmount;
+
+        public float NodeDuration => nodeDuration;
+
+        public float NodeRadius => nodeRadius;
     }
 }

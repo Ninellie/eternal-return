@@ -1908,13 +1908,13 @@ MonoBehaviour:
   endDayButtonLabel: {fileID: 771100013}
   startDayButton: {fileID: 771200004}
   createTopicButton: {fileID: 1054227402}
-  topicSettings: {fileID: 11400000, guid: b5e8ce0c4be7c9c4083537e2a621ee14, type: 2}
+  forumGameConfig: {fileID: 11400000, guid: b5e8ce0c4be7c9c4083537e2a621ee14, type: 2}
   topicSlotsRoot: {fileID: 1501227998}
   topicViewPrefab: {fileID: 8682196161416953089, guid: 1987be5b21b043948b45abce53f7583c, type: 3}
   startLearningButton: {fileID: 2115561262}
   learningGraphic: {fileID: 2115561253}
   learningDurationBar: {fileID: 2115561291}
-  learningProcessSettings: {fileID: 11400000, guid: 0b9d4e7a2c5f4813a6e0d3b8f1c75a46, type: 2}
+  learningGameConfig: {fileID: 11400000, guid: 0b9d4e7a2c5f4813a6e0d3b8f1c75a46, type: 2}
   skillsPanel: {fileID: 1227546246}
   draggingSkillContainer: {fileID: 261405844}
   skillSocketViewPrefab: {fileID: 4201728661650565128, guid: 0f3ad26a9d369a74ba33d19c74479eb2, type: 3}
@@ -1923,11 +1923,9 @@ MonoBehaviour:
   skillsConfig: {fileID: 11400000, guid: e1063787f420658458aa3b93142e1183, type: 2}
   skillChoicePanel: {fileID: 1471725452}
   stressBar: {fileID: 1085691253}
-  stressConfig: {fileID: 11400000, guid: f9a0362e0b8772d4d9043eb5ff817d8e, type: 2}
   stressGameConfig: {fileID: 11400000, guid: c4a8e2d1f7b34650a9e3d2c1b0f8a7e6, type: 2}
   stressGamePanel: {fileID: 1169632300}
   stressGameGraphic: {fileID: 1994083849}
-  motivationConfig: {fileID: 11400000, guid: 7b2117a572b0bed4d8796a3deb0fa8c3, type: 2}
   resourceConfigs: {fileID: 11400000, guid: 47b114f0915f0884c8e4ee651411607e, type: 2}
 --- !u!1 &519420028
 GameObject:
@@ -3923,6 +3921,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.Learning.StartLearningButtonOutlineMask
   mask: {fileID: 1090984684}
+  fillSpeed: 1
+  _target: 0
+  _t: 0
+  _isUpdating: 0
 --- !u!1 &1097767684
 GameObject:
   m_ObjectHideFlags: 0

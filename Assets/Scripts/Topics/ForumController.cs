@@ -2,6 +2,7 @@
 using System.Linq;
 using EternalReturn.GameTime;
 using EternalReturn.Input;
+using EternalReturn.Resources_Feature;
 using UnityEngine;
 using VContainer.Unity;
 
@@ -25,6 +26,8 @@ namespace EternalReturn.Topics
         private readonly MessageGenerator _messageGenerator;
         private readonly TopicSlot[] _slots;
         private readonly DayCycleController _dayCycleController;
+        private readonly Resource _stress;
+        private readonly Resource _motivation;
         
         private Topic _selectedTopic;
         private int _pauseCount;
@@ -33,13 +36,15 @@ namespace EternalReturn.Topics
         public ForumController(
             ForumGameConfig config,
             InputManager inputManager,
-            DayCycleController dayCycleController)
+            DayCycleController dayCycleController, ResourceProvider resourceProvider)
         {
             _inputManager = inputManager;
             _config = config;
             _messageGenerator = new MessageGenerator(config);
             _slots = new TopicSlot[config.SlotsAmount];
             _dayCycleController = dayCycleController;
+            _stress = resourceProvider.Stress;
+            _motivation = resourceProvider.Motivation;
         }
         
         public void Start()
@@ -164,11 +169,13 @@ namespace EternalReturn.Topics
 
         public void MessageLost()
         {
+            _stress.Increase(_config.LostMessageStressGain);
             OnMessageLost?.Invoke();
         }
         
         public void MessageComplete()
         {
+            _motivation.Increase(_config.ForumMotivationGain);
             OnMessageComplete?.Invoke();
         }
     }

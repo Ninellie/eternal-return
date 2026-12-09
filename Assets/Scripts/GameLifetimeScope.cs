@@ -107,7 +107,6 @@ namespace EternalReturn
             builder.RegisterInstance(skillViewPrefab);
             
             // stress
-            builder.RegisterEntryPoint<StressController>();
             builder.RegisterEntryPoint<BurnoutGainController>();
             builder.RegisterEntryPoint<StressBarViewController>();
             builder.RegisterInstance(stressBar).Keyed("stress-bar");

@@ -12,6 +12,10 @@ namespace EternalReturn.Learning
         [SerializeField] private int motivatedNodeCompleteProgressGain = 1;
         [SerializeField] private int nodeLostStressGain = 5;
         
+        [SerializeField] [Range(0, 100)] private int firstTierPercentage = 30;
+        [SerializeField] [Range(0, 100)] private int secondTierPercentage = 85;
+        [SerializeField] [Range(0, 100)] private int thirdTierPercentage = 99;
+        
         [Tooltip("Пресеты генерации. На каждый процесс обучения выбирается один случайный.")]
         [SerializeField] private LearningPreset[] presets;
         
@@ -19,6 +23,10 @@ namespace EternalReturn.Learning
         public int NodeCompleteMotivationCost => nodeCompleteMotivationCost;
         public int MotivatedNodeCompleteProgressGain => motivatedNodeCompleteProgressGain;
         public int NodeLostStressGain => nodeLostStressGain;
+        
+        public int FirstTierPercentage => firstTierPercentage;
+        public int SecondTierPercentage => secondTierPercentage;
+        public int ThirdTierPercentage => thirdTierPercentage;
 
         public LearningPreset RollPreset()
         {
