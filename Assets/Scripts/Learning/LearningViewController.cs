@@ -64,7 +64,7 @@ namespace EternalReturn.Learning
         private void UpdateDurationBar()
         {
             var process = _learningController.Process;
-            ViewHelper.UpdateDurationBar(
+            ViewHelper.UpdateBar(
                 process.BaseDuration,
                 process.Duration,
                 _durationBar,

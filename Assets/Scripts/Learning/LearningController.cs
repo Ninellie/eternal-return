@@ -75,19 +75,18 @@ namespace EternalReturn.Learning
         {
             var tier = Progress.GetTier();
             
-            if (tier == 0)
+            if (tier > 0)
             {
-                OnLearningFinished?.Invoke();
-                
-                _reward = null;
-                Process = null;
-                IsLearning = false;
-                return;
+                _reward.Tier = tier;
+                _skillsController.TryPlaceInNearestSocket(_reward);
             }
             
-            _reward.Tier = tier;
+            IsLearning = false;
+            Process = null;
+            Progress = null;
+            _reward = null;
             
-            _skillsController.TryPlaceInNearestSocket(_reward);
+            OnLearningFinished?.Invoke();
         }
         
         public void StartLearning(Skill skill)
@@ -135,12 +134,11 @@ namespace EternalReturn.Learning
         public void NodeComplete()
         {
             var cost = _config.NodeCompleteMotivationCost;
-            
-            if (_motivation.Amount >= cost)
-            {
-                Progress.Increase(_config.MotivatedNodeCompleteProgressGain);
-            }
-            
+
+            Progress.Increase(_motivation.Amount >= cost
+                ? _config.MotivatedNodeCompleteProgressGain
+                : _config.NonMotivatedNodeCompleteProgressGain);
+
             _motivation.Decrease(cost);
             
             OnNodeComplete?.Invoke();

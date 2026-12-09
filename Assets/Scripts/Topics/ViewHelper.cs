@@ -13,7 +13,7 @@ namespace EternalReturn.Topics
             BottomToTop
         }
         
-        public static void UpdateDurationBar(float baseDuration, float currentDuration, RectTransform durationBar, DurationBarMode mode)
+        public static void UpdateBar(float baseDuration, float currentDuration, RectTransform durationBar, DurationBarMode mode)
         {
             if (baseDuration <= 0f) return;
 

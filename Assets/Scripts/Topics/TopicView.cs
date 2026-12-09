@@ -61,7 +61,7 @@ namespace EternalReturn.Topics
                 SetAlertAlpha(Mathf.PingPong(Time.time * alertBlinkSpeed, alertMaxAlpha));
             }
             
-            ViewHelper.UpdateDurationBar(_topic.BaseDuration, _topic.Duration, durationBar, ViewHelper.DurationBarMode.TopToBottom);
+            ViewHelper.UpdateBar(_topic.BaseDuration, _topic.Duration, durationBar, ViewHelper.DurationBarMode.TopToBottom);
             
             foreach (var messageView in _messageViewsByMessage.Values)
             {

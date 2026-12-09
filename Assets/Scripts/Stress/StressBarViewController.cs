@@ -26,7 +26,7 @@ namespace EternalReturn.Stress
 
         private void UpdateDurationBar(int amount)
         {
-            ViewHelper.UpdateDurationBar(
+            ViewHelper.UpdateBar(
                 _stress.MaxAmount,
                 amount,
                 _bar,

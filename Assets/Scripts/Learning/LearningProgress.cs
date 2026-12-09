@@ -4,23 +4,18 @@ namespace EternalReturn.Learning
 {
     public class LearningProgress
     {
-        public readonly int MaxProgress;
-        public readonly int FirstTierPercentage;
-        public readonly int SecondTierPercentage;
-        public readonly int ThirdTierPercentage;
-
+        public readonly int MaxValue;
+        public readonly float[] Tiers;
         private int _progress;
         
-        public LearningProgress(int maxProgress, int firstTierPercentage, int secondTierPercentage, int thirdTierPercentage, int progress)
+        public LearningProgress(int maxValue, float firstTierPercentage, float secondTierPercentage, float thirdTierPercentage, int progress)
         {
-            MaxProgress = maxProgress;
-            FirstTierPercentage = firstTierPercentage;
-            SecondTierPercentage = secondTierPercentage;
-            ThirdTierPercentage = thirdTierPercentage;
+            MaxValue = maxValue;
+            Tiers = new float[3] { firstTierPercentage, secondTierPercentage, thirdTierPercentage };
             _progress = progress;
         }
 
-        public int GetAmount()
+        public int GetValue()
         {
             return _progress;
         }
@@ -32,17 +27,19 @@ namespace EternalReturn.Learning
 
         public int GetTier()
         {
-            if (_progress >= ThirdTierPercentage)
+            var percent = _progress / (float)MaxValue;
+            
+            if (percent >= Tiers[2])
             {
                 return 3;
             }
 
-            if (_progress >= SecondTierPercentage)
+            if (percent >= Tiers[1])
             {
                 return 2;
             }
 
-            if (_progress >= FirstTierPercentage)
+            if (percent >= Tiers[0])
             {
                 return 1;
             }

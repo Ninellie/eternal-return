@@ -25,7 +25,7 @@ namespace EternalReturn.Motivation
         }
         private void UpdateIndicator(int amount)
         {
-            ViewHelper.UpdateDurationBar(_motivation.MaxAmount, amount, bar,
+            ViewHelper.UpdateBar(_motivation.MaxAmount, amount, bar,
                 ViewHelper.DurationBarMode.RightToLeft);
         }
     }
