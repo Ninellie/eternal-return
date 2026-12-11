@@ -14,9 +14,9 @@ namespace EternalReturn.Learning
         public event Action OnLearningStarted;
         public event Action OnLearningFinished;
         public event Action OnLearningAborted;
-        public event Action<LearningNode> OnNewNode;
-        public event Action OnNodeLost;
-        public event Action OnNodeComplete;
+        // public event Action<LearningNode> OnNewNode;
+        // public event Action OnNodeLost;
+        // public event Action OnNodeComplete;
         
         public bool IsLearning { get; private set; }
         public LearningProcess Process { get; private set; }
@@ -121,12 +121,14 @@ namespace EternalReturn.Learning
             Process = null;
             Progress = null;
             IsLearning = false;
+            
+            OnLearningFinished?.Invoke();
             OnLearningAborted?.Invoke();
         }
 
         public void NodeLost()
         {
-            OnNodeLost?.Invoke();
+            // OnNodeLost?.Invoke();
             
             _stress.Increase(_config.NodeLostStressGain);
         }
@@ -141,7 +143,7 @@ namespace EternalReturn.Learning
 
             _motivation.Decrease(cost);
             
-            OnNodeComplete?.Invoke();
+            // OnNodeComplete?.Invoke();
         }
         
         private static Queue<LearningNode> GenerateNodes(float duration, int nodesAmount, float nodeDuration)
