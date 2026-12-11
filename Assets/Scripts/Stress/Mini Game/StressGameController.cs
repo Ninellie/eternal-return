@@ -22,6 +22,7 @@ namespace EternalReturn.Stress.Mini_Game
         private readonly MovementSystem _movementSystem;
         private readonly PlayerMovementController _playerMovementController;
         private readonly Resource _stress;
+        private readonly Resource _burnout;
         private readonly List<Enemy> _enemies = new();
 
         private Scenario _scenario;
@@ -42,6 +43,7 @@ namespace EternalReturn.Stress.Mini_Game
             _movementSystem = movementSystem;
             _playerMovementController = playerMovementController;
             _stress = resourceProvider.Stress;
+            _burnout = resourceProvider.Burnout;
         }
 
         public void Start()
@@ -53,8 +55,8 @@ namespace EternalReturn.Stress.Mini_Game
         {
             if (_isInProcess) return;
 
-            _scenario = _config.Roll();
-            _player = new Player(this, _config);
+            _scenario = _config.Roll(_burnout.Amount);
+            _player = new Player(this, _config, _burnout.Amount);
             _collisionSystem.Register(_player);
             _playerMovementController.Register(_player);
             _relievedStress = 0f;

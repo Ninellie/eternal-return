@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.Stress.Mini_Game.StressGameConfig
   GameField: {fileID: 11400000, guid: 94eeac36e01c40442bfc8419d08c35c4, type: 2}
   PlayerField: {fileID: 11400000, guid: 196c436c04f820547b52f4034c9333d0, type: 2}
-  PlayerStartHealth: 10
+  PlayerStartHealth: 7
   PlayerDamageTaken: 1
   PlayerShape: {fileID: 11400000, guid: d46fdffe0d355444887d902e6b33ad77, type: 2}
   PlayerScale: {x: 40, y: 40}

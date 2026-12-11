@@ -18,7 +18,10 @@ namespace EternalReturn.Stress.Mini_Game
         [Header("Игрок")]
         [Min(1)]
         [Tooltip("Начальное здоровье игрока.")]
-        public int PlayerStartHealth = 10;
+        public int PlayerStartHealth = 7;
+        
+        [Tooltip("Штраф к здоровью за каждое очко выгорания")]
+        public int PlayerHealthDecreasePerBurnoutPoint = 2;
 
         [Min(0)]
         [Tooltip("Урон, который получает игрок при столкновении с врагом.")]
@@ -69,13 +72,16 @@ namespace EternalReturn.Stress.Mini_Game
 
         [Min(0f)]
         [Tooltip("Скорость врага.")]
-        public float EnemySpeed = 1f;
+        public float EnemySpeed = 150f;
+        
+        [Tooltip("Скорость врага.")]
+        public float EnemySpeedPerBurnoutPoint = 50f;
 
         [Min(0f)]
         [Tooltip("Время ожидания врага в секундах. Враг уже появился и виден на экране, но стоит на месте и начинает движение только после окончания этого времени.")]
         public float EnemyWaitTime = 1f;
 
-        public Scenario Roll()
+        public Scenario Roll(int burnout)
         {
             if (Formation == null)
             {
@@ -94,18 +100,20 @@ namespace EternalReturn.Stress.Mini_Game
             for (var i = 0; i < SpawnsAmount; i++)
             {
                 var delay = i == 0 ? SpawnStartOffset + interval : interval;
-                spawns.Enqueue((delay, CreateSpawn()));
+                spawns.Enqueue((delay, CreateSpawn(burnout)));
             }
 
             return new Scenario(spawns, Duration);
         }
 
-        private Spawn CreateSpawn()
+        private Spawn CreateSpawn(int burnout)
         {
             var enemies = new Enemy[EnemiesAmount];
             for (var i = 0; i < enemies.Length; i++)
             {
                 enemies[i] = CreateEnemy(Formation.GetDistributedPoint(i, enemies.Length));
+                enemies[i].Speed += burnout * EnemySpeedPerBurnoutPoint;
+
             }
 
             return new Spawn(enemies);

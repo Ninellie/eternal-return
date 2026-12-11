@@ -20,7 +20,7 @@ namespace EternalReturn.Stress.Mini_Game
 
         private readonly StressGameController _controller;
 
-        public Player(StressGameController controller, StressGameConfig config)
+        public Player(StressGameController controller, StressGameConfig config, int currentBurnout)
         {
             if (config.PlayerShape == null)
             {
@@ -30,7 +30,7 @@ namespace EternalReturn.Stress.Mini_Game
             _controller = controller;
             Transform.Scale = config.PlayerScale;
             Mesh = config.PlayerShape.Mesh;
-            Health = config.PlayerStartHealth;
+            Health = config.PlayerStartHealth - currentBurnout * config.PlayerHealthDecreasePerBurnoutPoint;
             TakenDamage = config.PlayerDamageTaken;
         }
 
