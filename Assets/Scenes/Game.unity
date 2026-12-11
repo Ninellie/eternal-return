@@ -2893,6 +2893,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.DebugTools.DebugButtons
   drawer: {fileID: 699345789}
+  motivationValue: 25
+  stressValue: 25
+  learningProgressValue: 25
+  burnoutValue: 1
 --- !u!1 &764749242
 GameObject:
   m_ObjectHideFlags: 0

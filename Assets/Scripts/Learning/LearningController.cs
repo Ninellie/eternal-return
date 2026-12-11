@@ -71,7 +71,7 @@ namespace EternalReturn.Learning
             FinishGame();
         }
 
-        private void FinishGame()
+        public void FinishGame()
         {
             var tier = Progress.GetTier();
             
