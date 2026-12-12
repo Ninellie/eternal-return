@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using TMPro;
+using UnityEngine;
 
 namespace EternalReturn.Topics
 {
@@ -7,6 +8,7 @@ namespace EternalReturn.Topics
         [SerializeField] private KeyView keyViewPrefab;
         [SerializeField] private RectTransform keysRoot;
         [SerializeField] private RectTransform durationBar;
+        [SerializeField] private TextMeshProUGUI timerText;
 
         private TopicMessage _message;
         private KeyView[] _keys;
@@ -24,6 +26,8 @@ namespace EternalReturn.Topics
 
         public void UpdateDuration()
         {
+            var text = $"{_message.Duration:0.00}";
+            timerText.text = text.Trim();
             ViewHelper.UpdateBar(_message.BaseDuration, _message.Duration, durationBar, ViewHelper.DurationBarMode.RightToLeft);
         }
 
