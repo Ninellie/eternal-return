@@ -239,7 +239,7 @@ GameObject:
   - component: {fileID: 3255879020747022142}
   - component: {fileID: 7134518393635033682}
   m_Layer: 5
-  m_Name: 'Skill Disciple '
+  m_Name: Skill Disciple
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

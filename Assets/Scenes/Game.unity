@@ -438,7 +438,7 @@ GameObject:
   - component: {fileID: 184660567}
   - component: {fileID: 184660569}
   m_Layer: 5
-  m_Name: Bonus description
+  m_Name: Bonus Description
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2125,7 +2125,7 @@ GameObject:
   - component: {fileID: 506646633}
   - component: {fileID: 506646634}
   m_Layer: 0
-  m_Name: '[Root]'
+  m_Name: '[ROOT]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2909,7 +2909,7 @@ GameObject:
   - component: {fileID: 764749244}
   - component: {fileID: 764749243}
   m_Layer: 0
-  m_Name: EventSystem
+  m_Name: Event System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6804,7 +6804,7 @@ GameObject:
   - component: {fileID: 2115561252}
   - component: {fileID: 2115561253}
   m_Layer: 5
-  m_Name: Learn panel
+  m_Name: Learn Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

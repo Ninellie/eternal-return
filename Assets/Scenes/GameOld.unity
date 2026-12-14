@@ -629,7 +629,7 @@ GameObject:
   m_Component:
   - component: {fileID: 122995170}
   m_Layer: 5
-  m_Name: Clock (1)
+  m_Name: Clock 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1115,7 +1115,7 @@ GameObject:
   - component: {fileID: 506646633}
   - component: {fileID: 506646634}
   m_Layer: 0
-  m_Name: '[Root]'
+  m_Name: '[ROOT]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2080,7 +2080,7 @@ GameObject:
   - component: {fileID: 755297648}
   - component: {fileID: 755297647}
   m_Layer: 5
-  m_Name: 'Buy Topics Slot Button Text '
+  m_Name: Buy Topics Slot Button Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2217,7 +2217,7 @@ GameObject:
   - component: {fileID: 764749244}
   - component: {fileID: 764749243}
   m_Layer: 0
-  m_Name: EventSystem
+  m_Name: Event System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

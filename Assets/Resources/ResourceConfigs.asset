@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d38b3ed44bf40fb83bd8fd72401abba, type: 3}
+  m_Name: ResourceConfigs
+  m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.Resources_Feature.ResourceConfigs
+  Intel:
+    Name: 2
+    BaseAmount: 0
+    MaxAmount: 100
+    EmptyOnFill: 0
+    IsIncreaseBlocked: 0
+  Motivation:
+    Name: 3
+    BaseAmount: 0
+    MaxAmount: 100
+    EmptyOnFill: 0
+    IsIncreaseBlocked: 0
+  Likes:
+    Name: 0
+    BaseAmount: 0
+    MaxAmount: 40
+    EmptyOnFill: 1
+    IsIncreaseBlocked: 0
+  Overheat:
+    Name: 1
+    BaseAmount: 0
+    MaxAmount: 100
+    EmptyOnFill: 0
+    IsIncreaseBlocked: 0
+  Stress:
+    Name: 4
+    BaseAmount: 0
+    MaxAmount: 100
+    EmptyOnFill: 0
+    IsIncreaseBlocked: 0
+  Burnout:
+    Name: 5
+    BaseAmount: 1
+    MaxAmount: 3
+    EmptyOnFill: 0
+    IsIncreaseBlocked: 0
