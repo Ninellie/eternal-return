@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using EternalReturn.GameTime;
 using EternalReturn.Resources_Feature;
 using EternalReturn.Skills;
+using EternalReturn.Stats;
 using UnityEngine;
 using VContainer.Unity;
 using Random = UnityEngine.Random;
@@ -31,17 +32,29 @@ namespace EternalReturn.Learning
         private Skill _reward;
         private int _pauseCount;
         
+        private readonly Stat _progressIncreasePerMotivatedTarget;
+        private readonly Stat _stressPerLostTarget;
+        private readonly Stat _targetDurationMultiplier;
+        private readonly Stat _targetsCountMultiplier;
+        
+        
         public LearningController(
             LearningGameConfig settings,
             SkillsController skillsController,
             DayCycleController dayCycleController,
-            ResourceProvider resourceProvider)
+            ResourceProvider resourceProvider,
+            StatProvider statProvider)
         {
             _config = settings;
             _skillsController = skillsController;
             _dayCycleController = dayCycleController;
             _stress = resourceProvider.Stress;
             _motivation = resourceProvider.Motivation;
+            
+            _progressIncreasePerMotivatedTarget = statProvider.AddStat(_config.ProgressIncreasePerMotivatedTarget);
+            _stressPerLostTarget = statProvider.AddStat(_config.StressPerLostTarget);
+            _targetDurationMultiplier = statProvider.AddStat(_config.TargetDurationMultiplier);
+            _targetsCountMultiplier = statProvider.AddStat(_config.TargetsCountMultiplier);
         }
 
         public void Start()
@@ -103,11 +116,21 @@ namespace EternalReturn.Learning
             _reward = skill;
             
             var preset = _config.RollPreset();
-            var nodes = GenerateNodes(preset.ProcessDuration, preset.NodesAmount, preset.NodeDuration);
-            Process = new LearningProcess(preset.ProcessDuration, preset.NodeRadius, nodes, this);
-
-            Progress = new LearningProgress(nodes.Count, _config.FirstTierPercentage, _config.SecondTierPercentage,
-                _config.ThirdTierPercentage, 0);
+            
+            var targetCount = (int)(preset.NodesAmount * _targetsCountMultiplier.Value);
+            var targetDuration = (int)(preset.NodeDuration * _targetDurationMultiplier.Value);
+            
+            var nodes = GenerateNodes(preset.ProcessDuration, targetCount, targetDuration);
+            
+            var firstTierPercentage = _config.FirstTierPercentage;
+            var secondTierPercentage = _config.SecondTierPercentage;
+            var thirdTierPercentage = _config.ThirdTierPercentage;
+            
+            Process = new LearningProcess(
+                preset.ProcessDuration, preset.NodeRadius, nodes, this);
+            
+            Progress = new LearningProgress(
+                nodes.Count, firstTierPercentage, secondTierPercentage, thirdTierPercentage, 0);
             
             IsLearning = true;
             OnLearningStarted?.Invoke();
@@ -129,16 +152,16 @@ namespace EternalReturn.Learning
         public void NodeLost()
         {
             // OnNodeLost?.Invoke();
-            
-            _stress.Increase(_config.NodeLostStressGain);
+            var stressGain = (int)_stressPerLostTarget.Value;
+            _stress.Increase(stressGain);
         }
 
         public void NodeComplete()
         {
             var cost = _config.NodeCompleteMotivationCost;
-
+            
             Progress.Increase(_motivation.Amount >= cost
-                ? _config.MotivatedNodeCompleteProgressGain
+                ? (int) _progressIncreasePerMotivatedTarget.Value
                 : _config.NonMotivatedNodeCompleteProgressGain);
 
             _motivation.Decrease(cost);

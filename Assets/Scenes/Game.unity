@@ -2893,9 +2893,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.DebugTools.DebugButtons
   drawer: {fileID: 699345789}
+  learningProgressValue: 25
   motivationValue: 25
   stressValue: 25
-  learningProgressValue: 25
   burnoutValue: 1
 --- !u!1 &764749242
 GameObject:
@@ -7254,7 +7254,7 @@ GameObject:
   - component: {fileID: 2144423913}
   - component: {fileID: 2144423912}
   m_Layer: 5
-  m_Name: Outline
+  m_Name: Motivation Indicator Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -12,6 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a3e9c1d8f2b4570b4d7e1a5c0f83b92, type: 3}
   m_Name: LearningGameConfig
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.Learning.LearningProcessSettings
+  progressIncreasePerMotivatedTarget:
+    id: {fileID: 11400000, guid: e1528a9c3fc62cc47ab473311d237eb5, type: 2}
+    baseValue: 2
+    maxValue: 10
+    minValue: 0
+  stressPerLostTarget:
+    id: {fileID: 11400000, guid: ae2e11ba0afbc204eb86a39ed7bb6d6c, type: 2}
+    baseValue: 5
+    maxValue: 5
+    minValue: 0
+  targetDurationMultiplier:
+    id: {fileID: 11400000, guid: 599712f48aea097438182194e40bd071, type: 2}
+    baseValue: 1
+    maxValue: 2
+    minValue: 1
+  targetsCountMultiplier:
+    id: {fileID: 11400000, guid: 37dab188592b4d6469bbd8373b4a25f1, type: 2}
+    baseValue: 1
+    maxValue: 1
+    minValue: 0.1
   startLearningMotivationCost: 10
   nodeCompleteMotivationCost: 1
   motivatedNodeCompleteProgressGain: 2

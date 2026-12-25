@@ -1,9 +1,8 @@
 using System.Linq;
-using EternalReturn.Skills;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace EternalReturn.Learning
+namespace EternalReturn.Skills
 {
     [CreateAssetMenu(menuName = "Eternal Return/Skills Config")]
     public class SkillsConfig : ScriptableObject

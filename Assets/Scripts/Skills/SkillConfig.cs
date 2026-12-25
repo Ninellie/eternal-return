@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace EternalReturn.Learning
+namespace EternalReturn.Skills
 {
     [Serializable]
     public class SkillConfig
@@ -11,6 +11,6 @@ namespace EternalReturn.Learning
         public string BonusDescription;
         public Sprite Icon;
         
-        public SkillBonus[] Bonus;
+        public StatModConfig[] Mods;
     }
 }

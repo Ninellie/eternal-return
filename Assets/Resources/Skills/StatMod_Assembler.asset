@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d41250de1cd4009a31a4c5428c247f2, type: 3}
+  m_Name: StatMod_Assembler
+  m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.Skills.EffectConfig
+  id: assembler
+  statId: {fileID: 11400000, guid: 77c02d3b467fa844e9c78aca89d091a7, type: 2}
+  type: 1
+  value: 25
