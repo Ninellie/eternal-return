@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using EternalReturn.Stats;
+using UnityEngine;
 
 namespace EternalReturn.Topics
 {
@@ -6,10 +7,10 @@ namespace EternalReturn.Topics
     public class ForumGameConfig : ScriptableObject
     {
         [SerializeField]
-        public int LostMessageStressGain = 5;
+        public StatConfig StressPerLostMessage;
         
         [SerializeField]
-        public int ForumMotivationGain = 1;
+        public StatConfig MotivationPerCompletedMessage;
         
         [Header("Slots")]
         public int SlotsAmount;
@@ -19,16 +20,19 @@ namespace EternalReturn.Topics
         public Vector2 TopicDuration = new(100f, 200f);
         
         public float Cooldown = 20;
+
+        [Header("Messages")]
+        [Tooltip("Время, которое живёт сообщение пока не будет сочтено неотвеченным.")]
+        public StatConfig MessageAnswerTime;
         
         [Tooltip("Среднее количество сообщений в секунду. Количество сообщений в теме = длительность * это значение.")]
         public float AverageMessagesPerSecond;
 
-        [Header("Messages")]
-        [Tooltip("Время, которое живёт сообщение пока не будет сочтено неотвеченным.")]
-        public float MessageAnswerTime;
+        [Tooltip("Минимальное количество символов в сообщении.")]
+        public int MinSymbolsAmount = 1;
         
-        [Tooltip("Количество символов в сообщении (min, max).")]
-        public Vector2 SymbolsAmount = new(1f, 7f);
+        [Tooltip("Максимальное количество символов в сообщении.")]
+        public StatConfig MaxSymbolsAmount;
         
         [Tooltip("Символы, из которых случайно составляются сообщения.")]
         public KeyCode[] AllowedKeys = { KeyCode.Q, KeyCode.W, KeyCode.E, KeyCode.R, KeyCode.T  };
@@ -49,7 +53,7 @@ namespace EternalReturn.Topics
             var duration = generator.RollDuration();
             if (duration <= 0f) return;
 
-            var messages = generator.Generate(duration);
+            var messages = generator.Generate(duration, MessageAnswerTime.BaseValue, new Vector2Int(MinSymbolsAmount, (int)MaxSymbolsAmount.BaseValue));
             var windowWidth = duration / Windows;
             var counts = new int[Windows];
             var time = 0f;
@@ -85,10 +89,6 @@ namespace EternalReturn.Topics
             var maxDuration = Mathf.Max(TopicDuration.x, TopicDuration.y);
             TopicDuration = new Vector2(minDuration, maxDuration);
             AverageMessagesPerSecond = Mathf.Max(AverageMessagesPerSecond, 0f);
-
-            var minSymbols = Mathf.Max(Mathf.Min(SymbolsAmount.x, SymbolsAmount.y), 1f);
-            var maxSymbols = Mathf.Max(SymbolsAmount.x, SymbolsAmount.y, minSymbols);
-            SymbolsAmount = new Vector2(minSymbols, maxSymbols);
         }
     }
 }

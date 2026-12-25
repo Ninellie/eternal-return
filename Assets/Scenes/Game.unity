@@ -2176,13 +2176,13 @@ MonoBehaviour:
   endDayButtonLabel: {fileID: 771100013}
   startDayButton: {fileID: 771200004}
   createTopicButton: {fileID: 1054227402}
-  forumGameConfig: {fileID: 11400000, guid: c941cda8b5f36574b9ff245663b1dd18, type: 2}
+  forumGameConfig: {fileID: 11400000, guid: b5e8ce0c4be7c9c4083537e2a621ee14, type: 2}
   topicSlotsRoot: {fileID: 1501227998}
   topicViewPrefab: {fileID: 8682196161416953089, guid: 1987be5b21b043948b45abce53f7583c, type: 3}
   startLearningButton: {fileID: 2115561262}
   learningGraphic: {fileID: 2115561253}
   learningDurationBar: {fileID: 2115561291}
-  learningGameConfig: {fileID: 11400000, guid: 3633d59a32a539243b48e0b313971a3d, type: 2}
+  learningGameConfig: {fileID: 11400000, guid: 0b9d4e7a2c5f4813a6e0d3b8f1c75a46, type: 2}
   skillsPanel: {fileID: 1227546246}
   draggingSkillContainer: {fileID: 261405844}
   skillSocketViewPrefab: {fileID: 4201728661650565128, guid: 0f3ad26a9d369a74ba33d19c74479eb2, type: 3}

@@ -3,6 +3,7 @@ using System.Linq;
 using EternalReturn.GameTime;
 using EternalReturn.Input;
 using EternalReturn.Resources_Feature;
+using EternalReturn.Stats;
 using UnityEngine;
 using VContainer.Unity;
 
@@ -28,15 +29,22 @@ namespace EternalReturn.Topics
         private readonly DayCycleController _dayCycleController;
         private readonly Resource _stress;
         private readonly Resource _motivation;
+
+        private readonly Stat _motivationPerCompletedMessage;
+        private readonly Stat _messageAnswerTime;
+        private readonly Stat _stressPerLostMessage;
+        private readonly Stat _maxSymbolsAmount;
         
         private Topic _selectedTopic;
         private int _pauseCount;
         private float _cooldown;
-
+        
         public ForumController(
             ForumGameConfig config,
             InputManager inputManager,
-            DayCycleController dayCycleController, ResourceProvider resourceProvider)
+            DayCycleController dayCycleController,
+            ResourceProvider resourceProvider,
+            StatProvider statProvider)
         {
             _inputManager = inputManager;
             _config = config;
@@ -45,6 +53,11 @@ namespace EternalReturn.Topics
             _dayCycleController = dayCycleController;
             _stress = resourceProvider.Stress;
             _motivation = resourceProvider.Motivation;
+
+            _motivationPerCompletedMessage = statProvider.AddStat(_config.MotivationPerCompletedMessage);
+            _messageAnswerTime = statProvider.AddStat(_config.MessageAnswerTime);
+            _stressPerLostMessage = statProvider.AddStat(_config.StressPerLostMessage);
+            _maxSymbolsAmount = statProvider.AddStat(_config.MaxSymbolsAmount);
         }
         
         public void Start()
@@ -122,7 +135,10 @@ namespace EternalReturn.Topics
             var topicSlot = _slots.First(x => x.Status == SlotStatus.Unoccupied);
             
             var duration = _messageGenerator.RollDuration();
-            var messages = _messageGenerator.Generate(duration);
+            var answerTime = _messageAnswerTime.Value;
+            var symbolsRange = new Vector2Int(_config.MinSymbolsAmount, (int)_maxSymbolsAmount.Value);
+            
+            var messages = _messageGenerator.Generate(duration, answerTime, symbolsRange);
 
             topicSlot.Topic = new Topic(topicSlot.Id, duration, messages, this);
             topicSlot.Status = SlotStatus.Occupied;
@@ -169,13 +185,13 @@ namespace EternalReturn.Topics
 
         public void MessageLost()
         {
-            _stress.Increase(_config.LostMessageStressGain);
+            _stress.Increase((int)_stressPerLostMessage.Value);
             OnMessageLost?.Invoke();
         }
-        
+                
         public void MessageComplete()
         {
-            _motivation.Increase(_config.ForumMotivationGain);
+            _motivation.Increase((int)_motivationPerCompletedMessage.Value);
             OnMessageComplete?.Invoke();
         }
     }

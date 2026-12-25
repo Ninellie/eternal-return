@@ -27,10 +27,8 @@ namespace EternalReturn.Stats
         public void AddStatMod(StatModConfig config)
         {
             var statKey = config.StatId.Value;
-            var mod = new StatMod(config.Type, config.Value);
             var stat = _stats[statKey];
-            stat.Mods.Add(config.Id, mod);
-            stat.Recalculate();
+            stat.AddMod(config); 
         }
     }
 }

@@ -10,6 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24da05b099eb4aaeb9e6ca566d19c3ee, type: 3}
-  m_Name: StatId_Forum_TopicDuration
+  m_Name: StatId_Forum_MotivationPerCompletedMessage
   m_EditorClassIdentifier: Assembly-CSharp::EternalReturn.Skills.StatId
-  value: topic-duration
+  value: motivation-per-completed-message

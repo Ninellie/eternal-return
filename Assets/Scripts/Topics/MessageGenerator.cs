@@ -19,24 +19,26 @@ namespace EternalReturn.Topics
             return Roll(_config.TopicDuration);
         }
 
-        public Queue<TopicMessage> Generate(float duration)
+        public Queue<TopicMessage> Generate(float duration, float messageAnswerTime, Vector2Int symbolsAmount)
         {
             var intervals = GenerateIntervals(duration);
             var messages = new Queue<TopicMessage>(intervals.Length);
 
             foreach (var interval in intervals)
             {
-                messages.Enqueue(new TopicMessage(CreateMessageKeys(), interval, _config.MessageAnswerTime));
+                var symbols = CreateMessageKeys(symbolsAmount);
+                
+                messages.Enqueue(new TopicMessage(symbols, interval, messageAnswerTime));
             }
 
             return messages;
         }
 
-        private KeyCode[] CreateMessageKeys()
+        private KeyCode[] CreateMessageKeys(Vector2Int symbolsAmount)
         {
             var allowedKeys = _config.AllowedKeys;
 
-            var amount = RollSymbolsAmount();
+            var amount = Random.Range(symbolsAmount.x, symbolsAmount.y);
             var keys = new KeyCode[amount];
 
             for (var i = 0; i < amount; i++)
@@ -48,16 +50,7 @@ namespace EternalReturn.Topics
 
             return keys;
         }
-
-        private int RollSymbolsAmount()
-        {
-            var range = _config.SymbolsAmount;
-            var min = Mathf.RoundToInt(range.x);
-            var max = Mathf.RoundToInt(range.y);
-            var amount = Mathf.FloorToInt(Roll(new Vector2(min, max + 1)));
-            return Mathf.Clamp(amount, min, max);
-        }
-
+        
         private float[] GenerateIntervals(float duration)
         {
             var preset = RollPreset();

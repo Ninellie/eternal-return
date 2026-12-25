@@ -15,6 +15,5 @@ namespace EternalReturn.Skills
         public StatId StatId => statId;
         public ModType Type => type;
         public float Value => value;
-        public bool IsStackable => isStackable;
     }
 }

@@ -5,6 +5,7 @@ using EternalReturn.Learning;
 using EternalReturn.Motivation;
 using EternalReturn.Resources_Feature;
 using EternalReturn.Skills;
+using EternalReturn.Stats;
 using EternalReturn.Stress;
 using EternalReturn.Stress.Collision_System;
 using EternalReturn.Stress.Mini_Game;
@@ -127,6 +128,10 @@ namespace EternalReturn
             // resources
             var resourceProvider = new ResourceProvider(resourceConfigs);
             builder.RegisterInstance(resourceProvider);
+            
+            // stats
+            var statProvider = new StatProvider();
+            builder.RegisterInstance(statProvider);
         }
     }
 }

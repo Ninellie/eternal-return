@@ -37,8 +37,7 @@ namespace EternalReturn.Learning
         public StatConfig StressPerLostTarget => stressPerLostTarget;
         public StatConfig TargetDurationMultiplier => targetDurationMultiplier;
         public StatConfig TargetsCountMultiplier => targetsCountMultiplier;
-
-
+        
         public LearningPreset RollPreset()
         {
             if (presets == null || presets.Length == 0)
